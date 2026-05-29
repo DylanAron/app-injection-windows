@@ -8,6 +8,8 @@
 
 轻量级全栈项目，基于 Spring Boot + React + Tauri，可打包为独立的 Windows 桌面应用程序。
 
+安卓 app  参数注入
+
 ## 功能特性
 
 - 亮色 / 暗色模式
