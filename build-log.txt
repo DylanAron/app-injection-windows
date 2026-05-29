@@ -1,0 +1,78 @@
+============================================ 
+Build started at 2026/05/27 ÖÜÈý 16:55:57.81 
+============================================ 
+[Step 1/6] Checking tools... 
+  Java "21.0.4" 
+[Step 2/6] Building frontend... 
+cd D:\workspace\project\sparrow\frontend 
+running npm run build... 
+
+> sparrow-web@0.2.1 build
+> vite build
+
+[36mvite v7.3.3 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32mâœ“[39m 7095 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                   [39m[1m[2m  0.47 kB[22m[1m[22m[2m â”‚ gzip:   0.30 kB[22m
+[2mdist/[22m[32massets/sparrow-B62Ov8Or.svg  [39m[1m[2m 11.71 kB[22m[1m[22m[2m â”‚ gzip:   3.95 kB[22m
+[2mdist/[22m[35massets/index-BwYGzuTV.css    [39m[1m[2m439.99 kB[22m[1m[22m[2m â”‚ gzip:  62.81 kB[22m
+[2mdist/[22m[36massets/index-uPXg7h1x.js     [39m[1m[2m796.73 kB[22m[1m[22m[2m â”‚ gzip: 253.89 kB[22m
+[32mâœ“ built in 6.00s[39m
+[Step 3/6] Copy frontend to backend... 
+[Step 4/6] Building backend JAR... 
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< top.asimov:sparrow >-------------------------
+[INFO] Building sparrow 0.2.1
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-clean-plugin:3.4.1:clean (default-clean) @ sparrow ---
+[INFO] Deleting D:\workspace\project\sparrow\backend\target
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ sparrow ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 9 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:compile (default-compile) @ sparrow ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 66 source files with javac [debug parameters release 17] to target\classes
+[INFO] /D:/workspace/project/sparrow/backend/src/main/java/top/asimov/sparrow/controller/PackageRecordController.java: Ä³Ð©ÊäÈëÎÄ¼þÊ¹ÓÃÁËÎ´¾­¼ì²é»ò²»°²È«µÄ²Ù×÷¡£
+[INFO] /D:/workspace/project/sparrow/backend/src/main/java/top/asimov/sparrow/controller/PackageRecordController.java: ÓÐ¹ØÏêÏ¸ÐÅÏ¢, ÇëÊ¹ÓÃ -Xlint:unchecked ÖØÐÂ±àÒë¡£
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ sparrow ---
+[INFO] skip non existing resourceDirectory D:\workspace\project\sparrow\backend\src\test\resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:testCompile (default-testCompile) @ sparrow ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.3:test (default-test) @ sparrow ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ sparrow ---
+[INFO] Building jar: D:\workspace\project\sparrow\backend\target\sparrow-0.2.1.jar
+[INFO] 
+[INFO] --- spring-boot-maven-plugin:3.5.3:repackage (repackage) @ sparrow ---
+[INFO] Replacing main artifact D:\workspace\project\sparrow\backend\target\sparrow-0.2.1.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\workspace\project\sparrow\backend\target\sparrow-0.2.1.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.490 s
+[INFO] Finished at: 2026-05-27T16:56:21+08:00
+[INFO] ------------------------------------------------------------------------
+[Step 5/6] Copy JAR to Tauri... 
+[Step 6/6] Building Windows installer... 
+cd D:\workspace\project\sparrow\src-tauri 
+Running cargo tauri build... 
+        Info Looking up installed tauri packages to check mismatched versions...
+   Compiling app v0.1.0 (D:\workspace\project\sparrow\src-tauri)
+    Finished `release` profile [optimized] target(s) in 34.04s
+       Built application at: D:\workspace\project\sparrow\src-tauri\target\release\app.exe
+        Info Patching D:\workspace\project\sparrow\src-tauri\target\release\app.exe with bundle type information: nsis
+        Info Target: x64
+     Running makensis to produce D:\workspace\project\sparrow\src-tauri\target\release\bundle\nsis\Sparrow_1.0.0_x64-setup.exe
+    Finished 1 bundle at:
+        D:\workspace\project\sparrow\src-tauri\target\release\bundle\nsis\Sparrow_1.0.0_x64-setup.exe
+

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sparrow</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            box-shadow: 0 8px 32px rgba(79, 172, 254, 0.3);
+        }
+        .title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #8892a4;
+            margin-bottom: 40px;
+        }
+        .loader {
+            width: 200px;
+            height: 3px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .loader-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        .status {
+            margin-top: 16px;
+            font-size: 13px;
+            color: #8892a4;
+            min-height: 20px;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .dot-anim span {
+            animation: pulse 1.4s infinite;
+        }
+        .dot-anim span:nth-child(2) { animation-delay: 0.2s; }
+        .dot-anim span:nth-child(3) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🐦</div>
+        <div class="title">Sparrow</div>
+        <div class="subtitle">APK Channel Package Manager</div>
+        <div class="loader">
+            <div class="loader-bar" id="progress"></div>
+        </div>
+        <div class="status dot-anim" id="status">正在启动服务<span>.</span><span>.</span><span>.</span></div>
+    </div>
+    <script>
+        const progress = document.getElementById('progress');
+        const status = document.getElementById('status');
+        let p = 0;
+        const timer = setInterval(() => {
+            p += (95 - p) * 0.05;
+            progress.style.width = p + '%';
+        }, 100);
+        window.onSparrowReady = function() {
+            clearInterval(timer);
+            progress.style.width = '100%';
+            status.innerHTML = '启动完成';
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "enables the default permissions",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "dialog:default",
+    "dialog:allow-open"
+  ],
+  "scope": {
+    "allow": [
+      "http://localhost:8195/*",
+      "ws://localhost:8195/*"
+    ]
+  }
+}

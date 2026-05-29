@@ -1,0 +1,11 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\backend\\src",
+    "\\backend\\src\\main",
+    "\\src-tauri",
+    "\\src-tauri\\resources"
+  ],
+  "SelectedNode": "\\build-installer.bat",
+  "PreviewInSolutionExplorer": false
+}

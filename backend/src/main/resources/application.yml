@@ -1,0 +1,56 @@
+server:
+  port: 8195
+spring:
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 500MB
+      max-request-size: 500MB
+      file-size-threshold: 0  # write to disk immediately
+  application:
+    name: sparrow
+  messages:
+    encoding: UTF-8
+    basename: messages
+  datasource:
+    url: jdbc:sqlite:${user.home}/.sparrow/data/sparrow.db
+    driver-class-name: org.sqlite.JDBC
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      separator: ;
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+sa-token:
+  # Token name (also the cookie name)
+  token-name: sparrow
+  # Token validity period (seconds), default is 30 days, -1 means permanent
+  timeout: 2592000
+  # Token minimum active frequency (seconds), if token is not used within this time it will be frozen, default -1 means no limit
+  active-timeout: -1
+  # Allow multiple logins for the same account at different locations (true: allow, false: new login kicks out old login)
+  is-concurrent: true
+  # When multiple people log in to the same account, whether to share one token (true: share one token, false: new token for each login)
+  is-share: false
+  # Token style (default values: uuid, simple-uuid, random-32, random-64, random-128, tik)
+  token-style: uuid
+  # Output operation log
+  is-log: true
+
+logging:
+    level:
+      org.springframework: warn
+      top.asimov.sparrow: debug
+      cn.dev33.satoken: info
+
+# Local storage config (replaces MinIO)
+storage:
+  apk-path: ${user.home}/.sparrow/apks
+  download-url-prefix: /api/file/download
+
+# apk临时文件目录
+apk-temp-path: ${user.home}/.sparrow/temp

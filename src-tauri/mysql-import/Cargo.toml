@@ -1,0 +1,10 @@
+[package]
+name = "mysql-import"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+rusqlite = { version = "0.30", features = ["bundled"] }
+regex = "1"
+anyhow = "1"
